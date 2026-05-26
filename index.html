@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan - SDN Mulyo Haji</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0a192f',
+                            light: '#172a45',
+                            dark: '#020c1b'
+                        },
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            light: '#f3e5ab',
+                            dark: '#aa820a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #020c1b;
+        }
+        /* SPA Animasi Transition */
+        .spa-page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .spa-page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Print CSS Optimization */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-area {
+                display: block !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                border: 2px solid #000000 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            .print-border-black {
+                border-color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col justify-between">
+
+    <header class="bg-navy border-b border-gray-800 shadow-xl no-print sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                <img src="https://cdn.phototourl.com/free/2026-05-26-dbedcd3a-3938-4fbb-ac10-d67bbb8ef384.png" alt="Logo Sekolah" class="h-12 w-auto object-contain">
+                <div>
+                    <h1 class="font-bold text-lg text-white leading-tight tracking-wide">SDN MULYO HAJI</h1>
+                    <p class="text-xs text-gold">Kelulusan Online TA 2025/2026</p>
+                </div>
+            </div>
+            <nav class="flex gap-2 sm:gap-4">
+                <button onclick="navigateTo('home')" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gold text-gray-300 transition">Beranda</button>
+                <button id="nav-sambutan" onclick="navigateTo('sambutan')" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gold text-gray-300 transition">Sambutan</button>
+                <button id="nav-cek" onclick="navigateTo('formCek')" class="px-4 py-2 rounded-lg text-sm font-medium hover:text-gold text-gray-300 transition">Cek Kelulusan</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 flex-grow">
+
+        <div id="page-home" class="spa-page active space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-6 pt-6">
+                <div class="mx-auto w-32 h-32 text-gold animate-pulse flex justify-center items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor" class="w-full h-full">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.174L10.72 14.177a2.4 2.4 0 002.56 0l6.46-4.003m-15.22 0a2.4 2.4 0 011.24-2.104l6.46-4.001a2.4 2.4 0 012.56 0l6.46 4.001a2.4 2.4 0 011.24 2.104m-15.22 0v4.425c0 .902.56 1.71 1.416 2.005l5.242 1.823a2.4 2.4 0 001.664 0l5.242-1.823A2.4 2.4 0 0020 14.6V10.174M12 14v7m-3-3h6" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2M22 12h-2M4 12H2M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41M17.66 17.66l1.41 1.41M4.93 4.93l1.41 1.41" />
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Pengumuman Kelulusan Siswa</h2>
+                    <p class="text-xl text-gold font-medium">SDN Mulyo Haji — Tahun Ajaran 2025/2026</p>
+                </div>
+            </div>
+
+            <div class="max-w-xl mx-auto text-center space-y-6">
+                <div id="countdown-wrapper" class="bg-navy-light p-6 rounded-2xl shadow-2xl border border-gray-800">
+                    <p class="text-gray-400 text-sm font-medium tracking-wide uppercase mb-4">Pengumuman Resmi Dibuka Dalam:</p>
+                    <div class="grid grid-cols-4 gap-3 text-center">
+                        <div class="bg-navy p-3 rounded-xl border border-gray-800"><span id="days" class="block text-2xl sm:text-4xl font-bold text-gold">00</span><span class="text-[10px] text-gray-400 uppercase tracking-wider block mt-1">Hari</span></div>
+                        <div class="bg-navy p-3 rounded-xl border border-gray-800"><span id="hours" class="block text-2xl sm:text-4xl font-bold text-gold">00</span><span class="text-[10px] text-gray-400 uppercase tracking-wider block mt-1">Jam</span></div>
+                        <div class="bg-navy p-3 rounded-xl border border-gray-800"><span id="minutes" class="block text-2xl sm:text-4xl font-bold text-gold">00</span><span class="text-[10px] text-gray-400 uppercase tracking-wider block mt-1">Menit</span></div>
+                        <div class="bg-navy p-3 rounded-xl border border-gray-800"><span id="seconds" class="block text-2xl sm:text-4xl font-bold text-gold">00</span><span class="text-[10px] text-gray-400 uppercase tracking-wider block mt-1">Detik</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <button id="btn-gate" disabled class="w-full sm:w-auto bg-gray-700 text-gray-400 font-bold py-4 px-10 rounded-xl shadow-lg tracking-wide uppercase text-sm transition-all duration-300 cursor-not-allowed">
+                        PENGUMUMAN BELUM DIBUKA
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-navy-light p-6 rounded-2xl border border-gray-800 shadow-xl space-y-4">
+                    <h3 class="text-lg font-bold text-white border-b border-gray-800 pb-2 flex items-center gap-2">
+                        🏢 Profil SDN Mulyo Haji
+                    </h3>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li><strong class="text-gold">Alamat:</strong> Jl.Pramuka.Kec.Anak Tuha</li>
+                        <li><strong class="text-gold">Telepon:</strong> 085267640992</li>
+                        <li><strong class="text-gold">Website:</strong> www.sdnmulyohaji.sch.id</li>
+                        <li><strong class="text-gold">Visi & Akreditasi:</strong> Terwujudnya Generasi Unggul Berkarakter (Akreditasi B)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-navy-light p-6 rounded-2xl border border-gray-800 shadow-xl space-y-4">
+                    <h3 class="text-lg font-bold text-white border-b border-gray-800 pb-2 flex items-center gap-2">
+                        📊 Statistik Kelulusan
+                    </h3>
+                    <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+                        <div class="bg-navy p-3 rounded-xl border border-gray-800">
+                            <span class="block text-xs text-gray-400">Tanggal</span>
+                            <span class="block text-sm font-bold text-gold mt-1">26 Mei '26</span>
+                        </div>
+                        <div class="bg-navy p-3 rounded-xl border border-gray-800">
+                            <span class="block text-xs text-gray-400">Total Peserta</span>
+                            <span class="block text-xl font-bold text-white mt-1">39</span>
+                        </div>
+                        <div class="bg-navy p-3 rounded-xl border border-gray-800">
+                            <span class="block text-xs text-gray-400">Akreditasi</span>
+                            <span class="block text-xl font-bold text-emerald-400 mt-1">B</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-navy-light border border-amber-900/50 bg-opacity-40 rounded-xl p-6 max-w-xl mx-auto space-y-2 text-sm">
+                <h4 class="font-bold text-amber-400 flex items-center gap-2">📋 Informasi Keterangan Lulus / Tidak:</h4>
+                <p class="text-gray-300 leading-relaxed">
+                    Siswa dinyatakan <strong>LULUS</strong> apabila telah memenuhi seluruh kriteria kelulusan akademik yang ditetapkan oleh kurikulum satuan pendidikan SDN Mulyo Haji. Jika dinyatakan belum lulus, harap segera berkoordinasi dengan wali kelas.
+                </p>
+            </div>
+        </div>
+
+        <div id="page-sambutan" class="spa-page max-w-2xl mx-auto bg-navy-light p-8 rounded-2xl border border-gray-800 shadow-2xl space-y-8">
+            <div class="text-center border-b border-gray-800 pb-4">
+                <h3 class="text-2xl font-bold text-white">Sambutan Kepala Sekolah</h3>
+                <p class="text-sm text-gold mt-1">Momentum Kelulusan Angkatan 2025/2026</p>
+            </div>
+            
+            <div class="text-gray-300 text-sm leading-relaxed space-y-4 text-justify">
+                <p>Assalamu'alaikum Warahmatullahi Wabarakatuh,</p>
+                <p>Puji syukur kehadirat Allah SWT atas segala rahmat dan berkah-Nya, kita dapat mencapai penghujung tahun ajaran 2025/2026 dengan hasil yang membanggakan. Lembaran perjuangan panjang selama enam tahun di bangku sekolah dasar kini telah resmi berhasil diselesaikan.</p>
+                <p>Bagi anak-anakku tercinta yang dinyatakan lulus, selamat atas pencapaian luar biasa ini. Ini bukanlah akhir dari segalanya, melainkan gerbang awal langkah menuju kesuksesan yang lebih besar di jenjang pendidikan menengah. Jaga selalu nama baik almamater SDN Mulyo Haji di mana pun kalian melangkah.</p>
+                <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+            </div>
+
+            <div class="flex flex-col items-end pt-4">
+                <div class="text-center w-56 space-y-1 text-sm">
+                    <p class="text-gray-400">Kepala Sekolah,</p>
+                    <div class="py-2 flex justify-center">
+                        <img src="https://cdn.phototourl.com/free/2026-05-26-b206c2b3-5ece-4450-a124-33cee2556230.png" alt="TTE Kepala Sekolah" class="h-16 w-auto object-contain">
+                    </div>
+                    <p class="font-bold text-white underline">Muhammad Nur Amim Muhsinin, S.Pd.</p>
+                    <p class="text-xs text-gray-500">NIP. 199301172019031002</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between gap-3 pt-4 border-t border-gray-800">
+                <button onclick="navigateTo('home')" class="bg-gray-800 hover:bg-gray-700 text-white font-medium py-2.5 px-5 rounded-xl transition text-sm">
+                    &larr; Kembali ke Beranda
+                </button>
+                <button onclick="navigateTo('formCek')" class="bg-gold hover:bg-gold-dark text-navy font-bold py-2.5 px-5 rounded-xl transition text-sm shadow-md">
+                    Lanjut Cek Kelulusan &rarr;
+                </button>
+            </div>
+        </div>
+
+        <div id="page-formCek" class="spa-page max-w-lg mx-auto space-y-6">
+            
+            <div class="bg-navy-light p-6 sm:p-8 rounded-2xl border border-gray-800 shadow-2xl space-y-6 no-print">
+                <div class="text-center">
+                    <h3 class="text-xl font-bold text-white tracking-wide">Pencarian Data Siswa</h3>
+                    <p class="text-xs text-gray-400 mt-1">Sistem Validasi Database Kelulusan Instan</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider">Masukkan NISN Anda</label>
+                    <div class="flex gap-2">
+                        <input type="number" id="input-nisn" placeholder="Contoh: 123456" class="flex-grow bg-navy border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-gold transition text-sm">
+                        <button onclick="prosesCekKelulusan()" class="bg-gold hover:bg-gold-dark text-navy font-bold px-5 rounded-xl transition text-xs tracking-wider uppercase">
+                            CEK KELULUSAN
+                        </button>
+                    </div>
+                </div>
+
+                <div id="error-box" class="hidden bg-red-950/50 border border-red-900 text-red-300 p-4 rounded-xl text-center text-xs">
+                    ❌ Data tidak ditemukan! Periksa kembali nomor NISN yang Anda input.
+                </div>
+            </div>
+
+            <div id="result-box" class="hidden bg-white p-8 sm:p-12 rounded-xl shadow-2xl text-black border border-gray-300 print-area mx-auto">
+                
+                <div class="flex items-center justify-between border-b-[3px] border-black pb-3 mb-6 print-border-black">
+                    <img src="https://cdn.phototourl.com/free/2026-05-26-dbedcd3a-3938-4fbb-ac10-d67bbb8ef384.png" alt="Logo" class="h-20 w-auto object-contain">
+                    <div class="text-center flex-grow px-2">
+                        <h4 class="text-xs font-bold uppercase tracking-wide">Pemerintah Kabupaten / Kota</h4>
+                        <h3 class="text-sm font-extrabold uppercase tracking-wide">DINAS PENDIDIKAN DAN KEBUDAYAAN</h3>
+                        <h2 class="text-xl font-black uppercase tracking-wider text-blue-950">SDN MULYO HAJI</h2>
+                        <p class="text-[10px] italic mt-0.5 text-gray-600">Alamat: Jl.Pramuka, Kecamatan Anak Tuha, Indonesia</p>
+                    </div>
+                    <div class="w-20 hidden sm:block"></div>
+                </div>
+
+                <div class="text-center space-y-0.5 mb-6">
+                    <h3 class="text-md font-bold underline uppercase tracking-wide">SURAT KETERANGAN KELULUSAN (SKL)</h3>
+                    <p class="text-xs text-gray-700">Nomor: 421.2 / SKL-TA / 2026</p>
+                </div>
+
+                <div class="space-y-4 text-xs sm:text-sm text-justify leading-relaxed">
+                    <p>Yang bertanda tangan di bawah ini, Kepala Sekolah SDN Mulyo Haji menerangkan bahwa peserta didik:</p>
+                    
+                    <table class="w-full max-w-md mx-auto my-2">
+                        <tr class="align-top">
+                            <td class="w-1/3 py-1 font-semibold text-gray-700">Nama Lengkap</td>
+                            <td class="w-4 py-1 text-center">:</td>
+                            <td id="res-nama" class="py-1 font-bold uppercase text-black">Nama Siswa</td>
+                        </tr>
+                        <tr class="align-top">
+                            <td class="py-1 font-semibold text-gray-700">NISN</td>
+                            <td class="py-1 text-center">:</td>
+                            <td id="res-nisn" class="py-1 text-black">000000</td>
+                        </tr>
+                    </table>
+
+                    <p>Berdasarkan hasil kriteria penilaian kelulusan sekolah serta hasil Rapat Pleno Dewan Pendidik Dewan Guru, maka nama siswa di atas dinyatakan:</p>
+                    
+                    <div class="text-center py-4">
+                        <span id="res-status" class="inline-block border-4 font-black text-2xl px-10 py-2.5 rounded-xl uppercase tracking-widest transform rotate-1">
+                            STATUS
+                        </span>
+                    </div>
+
+                    <p id="res-pesan" class="italic text-gray-700 font-medium bg-gray-50 p-3 rounded-lg border border-gray-200 text-center">
+                        Pesan pengumuman kelulusan siswa.
+                    </p>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <div class="text-center w-60 space-y-0.5 text-xs">
+                        <p class="text-gray-700">Mulyo Haji, 26 Mei 2026</p>
+                        <p class="font-semibold text-black">Kepala Sekolah,</p>
+                        <div class="py-1.5 flex justify-center">
+                            <img src="https://cdn.phototourl.com/free/2026-05-26-b206c2b3-5ece-4450-a124-33cee2556230.png" alt="Tanda Tangan" class="h-14 w-auto object-contain">
+                        </div>
+                        <p class="font-bold text-black underline uppercase">Muhammad Nur Amim Muhsinin, S.Pd.</p>
+                        <p class="text-gray-600">NIP. 199301172019031002</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-gray-200 flex flex-col sm:flex-row gap-2 justify-between no-print">
+                    <button onclick="resetPencarian()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-xl text-xs transition">
+                        🔄 Cek Siswa Lain
+                    </button>
+                    <button id="btn-print-skl" onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-5 rounded-xl text-xs transition shadow-md">
+                        🖨️ Cetak SKL (PDF)
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-navy border-t border-gray-800 py-4 text-center text-xs text-gray-500 no-print">
+        <div class="container mx-auto px-4">
+            &copy; <span id="currentYear"></span> SDN Mulyo Haji. All Rights Reserved. <br>
+            <span class="text-gray-600 text-[10px] mt-1 block">By.ABDI SUNARYO.</span>
+        </div>
+    </footer>
+
+    <script>
+        // 1. DATABASE CSV (Menggunakan Template Literal Backtick - Silakan Copas dari Excel di sini)
+        // Format Wajib: Nama,NISN,Jurusan,Status
+        const dataCSV = `Nama,NISN,Jurusan,Status
+Mohammad Rafi,123456,Kelas Sains (IPA),LULUS
+Siti Aminah,654321,Kelas Matematika,LULUS
+Rian Hidayat,112233,Kelas Bilingual,LULUS
+Budi Setiawan,443322,Kelas Sains (IPA),TIDAK LULUS`;
+
+        // Parse format CSV menjadi JavaScript Object Array
+        let databaseSiswa = {};
+        function parseDatabaseCSV() {
+            const baris = dataCSV.trim().split('\n');
+            // Deteksi pembatas otomatis (koma atau titik koma)
+            const pembatas = baris[0].includes(';') ? ';' : ',';
+            
+            for (let i = 1; i < baris.length; i++) {
+                if (!baris[i]) continue;
+                const kolom = baris[i].split(pembatas);
+                const nama = kolom[0].trim();
+                const nisn = kolom[1].trim();
+                const jurusan = kolom[2].trim();
+                const status = kolom[3].trim().toUpperCase();
+
+                databaseSiswa[nisn] = { nama, jurusan, status };
+            }
+        }
+        parseDatabaseCSV(); // Inisialisasi Parsing Data Otomatis
+
+        // 2. TARGET COUNTDOWN (Format: Bulan Tanggal, Tahun Jam:Menit:Detik)
+        const targetCountdown = new Date("May 26, 2026 10:00:00").getTime();
+        let pengumumanTerbuka = false;
+
+        // 3. SPA ROUTING NAVIGATION SYSTEM WITH ANIMATION EFFECT
+        function navigateTo(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.spa-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Tampilkan halaman target dengan delay animasi halus
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // 4. ENGINE HITUNG MUNDUR REALTIME (COUNTDOWN)
+        const hitungMundurEngine = setInterval(function() {
+            const waktuSekarang = new Date().getTime();
+            const jarakWaktu = targetCountdown - waktuSekarang;
+
+            // Hitung kalkulasi matematika waktu dasar
+            const hari = Math.floor(jarakWaktu / (1000 * 60 * 60 * 24));
+            const jam = Math.floor((jarakWaktu % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const menit = Math.floor((jarakWaktu % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((jarakWaktu % (1000 * 60)) / 1000);
+
+            // Tampilkan ke element HTML
+            document.getElementById("days").innerText = hari < 10 ? "0" + hari : hari;
+            document.getElementById("hours").innerText = jam < 10 ? "0" + jam : jam;
+            document.getElementById("minutes").innerText = menit < 10 ? "0" + menit : menit;
+            document.getElementById("seconds").innerText = detik < 10 ? "0" + detik : detik;
+
+            // Kondisi jika waktu target hitung mundur tercapai (Pengumuman Dibuka)
+            if (jarakWaktu <= 0) {
+                clearInterval(hitungMundurEngine);
+                pengumumanTerbuka = true;
+
+                // Sembunyikan Box Countdown & Ganti Tombol Masuk Gerbang Utama
+                document.getElementById("countdown-wrapper").innerHTML = `
+                    <div class="bg-emerald-950/40 text-emerald-400 p-4 rounded-xl border border-emerald-900 font-bold text-center text-sm tracking-wide">
+                        🎉 PENGUMUMAN RESMI KELULUSAN TELAH DIBUKA!
+                    </div>
+                `;
+                
+                const btnGate = document.getElementById("btn-gate");
+                btnGate.removeAttribute("disabled");
+                btnGate.innerText = "MASUK KE HALAMAN PENGUMUMAN";
+                btnGate.className = "w-full sm:w-auto bg-gradient-to-r from-gold to-yellow-600 text-navy font-black py-4 px-10 rounded-xl shadow-2xl tracking-wider text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer";
+                btnGate.setAttribute("onclick", "navigateTo('sambutan')");
+            }
+        }, 1000);
+
+        // 5. PROSES PENGUMPULAN & VALIDASI DATA KELULUSAN SISWA
+        function prosesCekKelulusan() {
+            const inputNisn = document.getElementById("input-nisn").value.trim();
+            const errorBox = document.getElementById("error-box");
+            const resultBox = document.getElementById("result-box");
+
+            // Reset Tampilan Awal State box pencarian
+            errorBox.classList.add("hidden");
+            resultBox.classList.add("hidden");
+
+            if (!inputNisn) return;
+
+            // Proteksi Tambahan sistem SPA Jika Waktu Pengumuman Belum Terbuka Resmi
+            if (!pengumumanTerbuka) {
+                alert("Maaf, sistem pengumuman kelulusan belum dibuka secara resmi!");
+                return;
+            }
+
+            // Mulai Validasi Pencarian NISN ke Database JS Array
+            if (databaseSiswa[inputNisn]) {
+                const siswa = databaseSiswa[inputNisn];
+                
+                // Distribusi data ke template HTML dokumen kelulusan
+                document.getElementById("res-nama").innerText = siswa.nama;
+                document.getElementById("res-nisn").innerText = inputNisn;
+                document.getElementById("res-jurusan").innerText = siswa.jurusan;
+
+                const lblStatus = document.getElementById("res-status");
+                const lblPesan = document.getElementById("res-pesan");
+                const btnPrintSkl = document.getElementById("btn-print-skl");
+
+                lblStatus.innerText = siswa.status;
+
+                // Percabangan Logika Status Kelulusan (LULUS / TIDAK LULUS)
+                if (siswa.status === "LULUS") {
+                    // Soft Green styling
+                    lblStatus.className = "inline-block border-4 border-emerald-600 text-emerald-600 font-black text-2xl px-10 py-2.5 rounded-xl uppercase tracking-widest bg-emerald-50 transform rotate-1";
+                    lblPesan.innerText = "Selamat! Anda dinyatakan LULUS. Silakan ambil Surat Keterangan Lulus (SKL) asli di ruangan tata usaha sekolah pada hari kerja.";
+                    lblPesan.className = "italic text-emerald-800 font-medium bg-emerald-50 border border-emerald-200 p-3 rounded-lg text-center text-xs sm:text-sm";
+                    btnPrintSkl.classList.remove("hidden"); // Tampilkan tombol cetak
+                } else {
+                    // Soft Red styling
+                    lblStatus.className = "inline-block border-4 border-red-600 text-red-600 font-black text-2xl px-10 py-2.5 rounded-xl uppercase tracking-widest bg-red-50 transform -rotate-1";
+                    lblPesan.innerText = "Tetap semangat! Jangan berkecil hati, perjalanan Anda masih panjang. Segera hubungi wali kelas atau guru bimbingan konseling untuk info lebih lanjut.";
+                    lblPesan.className = "italic text-red-800 font-medium bg-red-50 border border-red-200 p-3 rounded-lg text-center text-xs sm:text-sm";
+                    btnPrintSkl.classList.add("hidden"); // Sembunyikan tombol cetak jika tidak lulus
+                }
+
+                // Munculkan Dokumen Hasil Kelulusan
+                resultBox.classList.remove("hidden");
+                resultBox.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // Tampilkan pesan error jika data NISN tidak terdaftar
+                errorBox.classList.remove("hidden");
+            }
+        }
+
+        // Buka Dukungan Fitur "Enter" Pada Keyboard untuk Kirim Form
+        document.getElementById("input-nisn").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                prosesCekKelulusan();
+            }
+        });
+
+        // Fitur reset pencarian untuk cek siswa lain
+        function resetPencarian() {
+            document.getElementById("input-nisn").value = "";
+            document.getElementById("result-box").classList.add("hidden");
+            document.getElementById("error-box").classList.add("hidden");
+            document.getElementById("input-nisn").focus();
+        }
+
+        // 6. LOGIKA FOOTER DINAMIS CURRENT YEAR JAVASCRIPT
+        document.getElementById("currentYear").innerText = new Date().getFullYear();
+    </script>
+</body>
+</html>
